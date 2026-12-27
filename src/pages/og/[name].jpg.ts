@@ -37,10 +37,11 @@ const sitePreview = async () => {
 };
 
 const eventPreview = async (file: string) => {
-  const size = HEIGHT - 70;
-  const corners = Buffer.from(`<svg width="${size}" height="${size}"><rect width="${size}" height="${size}" rx="28" ry="28"/></svg>`);
+  const { data: resized, info } = await sharp(file)
+    .resize(WIDTH - 70, HEIGHT - 70, { fit: 'inside' }).png().toBuffer({ resolveWithObject: true });
+  const corners = Buffer.from(`<svg width="${info.width}" height="${info.height}"><rect width="${info.width}" height="${info.height}" rx="28" ry="28"/></svg>`);
   const background = await sharp(file).resize(WIDTH, HEIGHT, { fit: 'cover' }).blur(28).modulate({ brightness: 0.85 }).toBuffer();
-  const poster = await sharp(file).resize(size, size, { fit: 'cover' }).composite([{ input: corners, blend: 'dest-in' }]).png().toBuffer();
+  const poster = await sharp(resized).composite([{ input: corners, blend: 'dest-in' }]).png().toBuffer();
   return sharp(background).composite([{ input: poster, gravity: 'centre' }]).jpeg({ quality: 85, mozjpeg: true }).toBuffer();
 };
 

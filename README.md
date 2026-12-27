@@ -9,7 +9,7 @@ Wszystko robisz w przeglądarce na GitHubie, nic nie trzeba instalować. Potrzeb
 ### 1. Przygotuj dwie rzeczy
 
 - **Wydarzenie na Evently** – żeby mieć link do biletów.
-- **Grafikę** – najlepiej kwadratową, co najmniej 800×800 px, w formacie JPG, PNG albo WebP. HEIC (domyślny format zdjęć z iPhone'a) nie zadziała.
+- **Grafikę** – poziomą, taką jak na Evently (800×428 px albo większa w tych samych proporcjach), w formacie JPG, PNG albo WebP. HEIC (domyślny format zdjęć z iPhone'a) nie zadziała.
 
 ### 2. Wymyśl nazwę pliku
 

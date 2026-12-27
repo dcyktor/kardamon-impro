@@ -160,7 +160,7 @@ img { max-width: 100%; }
 .cards { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; list-style: none; margin: 0; padding: 0; }
 .card { flex: 0 0 calc((100% - 40px) / 3); background: #fff; border: 1px solid rgba(28,42,31,.1); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 .card-media { display: block; margin: -24px -24px 0; border-radius: 20px 20px 0 0; overflow: hidden; }
-.card-media img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+.card-media img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 428; object-fit: cover; }
 .card.past { background: var(--past-card); border-color: rgba(28,42,31,.08); }
 .card-top { display: flex; align-items: center; gap: 12px; }
 .date-badge { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 56px; height: 66px; border-radius: 12px; background: var(--green); color: #fff; flex-shrink: 0; line-height: 1; }
@@ -192,8 +192,10 @@ a.card-title:hover { text-decoration: underline; text-decoration-thickness: 1px;
 .event-page { padding: 40px 24px 100px; }
 .back-link { display: inline-block; margin-bottom: 28px; color: var(--green); font-weight: 600; font-size: 14px; text-decoration: none; }
 .back-link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.event { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 48px; align-items: start; }
-.event-img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 20px; }
+/* Grafika na całą szerokość, opis pod nią; 800 px to szerokość grafik z Evently, szerzej byłyby rozmyte */
+.event-page .container { max-width: 800px; }
+.event { display: grid; gap: 36px; }
+.event-img { display: block; width: 100%; height: auto; aspect-ratio: 800 / 428; object-fit: cover; border-radius: 20px; }
 .event-body { display: flex; flex-direction: column; gap: 18px; }
 .event-body h1 { margin: 0; font-size: var(--heading-size); line-height: 1.1; color: var(--ink-deep); }
 .event-subtitle { margin: -8px 0 0; font-size: 18px; font-weight: 600; color: var(--green); }
@@ -262,8 +264,7 @@ a.card-title:hover { text-decoration: underline; text-decoration-thickness: 1px;
   .cast li { flex-basis: calc((100% - 40px) / 3); }
 }
 @media (max-width: 860px) {
-  .event { grid-template-columns: 1fr; gap: 28px; }
-  .event-img { max-width: 520px; }
+  .event { gap: 28px; }
   .nav-links { display: none; }
   .nav-menu { display: block; }
   .not-found { padding: 80px 24px; }
